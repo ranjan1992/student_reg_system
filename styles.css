@@ -6,7 +6,7 @@
 }
 
 body {
-  background: #f2f4f8;
+  background: #2d3142;
   padding: 20px;
 }
 
@@ -17,21 +17,29 @@ header {
 
 header h1 {
   font-size: 2.2rem;
-  color: #333;
+  color: rgb(235, 231, 231);
 }
 
 header p {
-  color: #555;
+  color: #d9d5d5;
+}
+
+.form-section {
+  width: 50%;
+  margin: 0 auto;
 }
 
 .form-section,
 .display-section {
-  background: #fff;
+  background: #b0d7ff;
+
   padding: 20px;
   border-radius: 10px;
+  margin-bottom: 30px;
 }
 
 h2 {
+  font-size: 1.5rem;
   margin-bottom: 15px;
   color: #333;
 }
@@ -48,28 +56,39 @@ label {
 
 input {
   width: 100%;
-  padding: 10px;
+  padding: 12px;
   border-radius: 6px;
   border: 1px solid #bbb;
+  font-size: medium;
+}
+
+input:focus {
+  outline: none;
+}
+
+input::placeholder {
+  font-size: medium;
+  color: #bbb;
 }
 
 #submitBtn {
-  margin-top: 10px;
-  padding: 12px;
-  width: 100%;
+  display: block;
+  margin: 0 auto;
+  padding: 15px;
+  width: 150px;
   border: none;
-  background: #007bff;
-  color: #fff;
+  background: #2d3142;
+  color: #e2dede;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 1rem;
+  font-size: 1.1rem;
 }
 
 #tableContainer {
   max-height: 300px;
   overflow-y: auto;
   border-radius: 10px;
-  border: 1px solid #ddd;
+  border: 1px solid #adacb5;
 }
 
 #studentTable {
@@ -93,6 +112,8 @@ input {
 }
 
 .edit-btn {
+  width: 60px;
+  display: inline-block;
   background-color: #ffc107;
 }
 
@@ -101,17 +122,36 @@ input {
   color: #fff;
 }
 
-/* ================================
-    RESPONSIVE DESIGN
-================================= */
+/* Responsive Design */
 
 @media (max-width: 640px) {
   header h1 {
     font-size: 1.7rem;
   }
 
+  .form-section {
+    width: 60%;
+    margin: 4px auto;
+  }
+
+  header p {
+    color: #d9d5d5;
+  }
+
   #tableContainer {
     overflow-x: scroll;
+  }
+
+  .edit-btn {
+    width: 60px;
+    display: inline-block;
+    background-color: #ffc107;
+    margin-bottom: 4px;
+  }
+
+  .delete-btn {
+    background-color: #dc3545;
+    color: #fff;
   }
 }
 
