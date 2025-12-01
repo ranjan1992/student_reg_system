@@ -73,3 +73,14 @@ function editStudent(index) {
 
   editIndex = index;
 }
+
+// Delete function
+
+function deleteStudent(index) {
+  const confirmed = confirm("Are you sure you want to delete this student ?");
+  if (!confirmed) return;
+
+  students.splice(index, 1);
+  localStorage.setItem("students", JSON.stringify(students));
+  displayStudents();
+}
