@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>Student Registration System</h1>
+      <p>
+        Register students, view details, edit records, and manage data easily.
+      </p>
+    </header>
+
+    <section class="form-section">
+      <h2>Register Student</h2>
+
+      <form id="studentForm">
+        <div class="input-group">
+          <label>Student Name</label>
+          <input
+            type="text"
+            id="studentName"
+            placeholder="Enter Name"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label>Student ID</label>
+          <input type="number" id="studentId" placeholder="Enter ID" required />
+        </div>
+
+        <div class="input-group">
+          <label>Email ID</label>
+          <input
+            type="email"
+            id="studentEmail"
+            placeholder="Enter Email"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label>Contact Number</label>
+          <input
+            type="number"
+            id="studentContact"
+            placeholder="Enter Contact Number"
+            required
+          />
+        </div>
+
+        <button type="submit" id="submitBtn">Add Student</button>
+      </form>
+    </section>
+
+    <section class="display-section">
+      <h2>Registered Students</h2>
+
+      <div id="tableContainer">
+        <table id="studentTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>ID</th>
+              <th>Email</th>
+              <th>Contact</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="tableBody">
+            <!-- Dynamic Rows Go Here -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
