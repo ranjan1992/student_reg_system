@@ -21,6 +21,79 @@ window.deleteStudent = deleteStudent;
 
 displayStudents();
 
+// Form functionality on clicking Submit Button
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  // Read and trim values
+  const name = document.getElementById("studentName").value.trim();
+  const id = document.getElementById("studentId").value.trim();
+  const email = document.getElementById("studentEmail").value.trim();
+  const contact = document.getElementById("studentContact").value.trim();
+
+  if (!name || !id || !email || !contact) {
+    alert("All fields are required.");
+    return;
+  }
+
+  // Validation Checks
+
+  if (!namePattern.test(name)) {
+    alert("Name must contain only letters and spaces.");
+    return;
+  }
+
+  if (!idPattern.test(id)) {
+    alert(
+      "Student ID must contain digits only (no letters or special characters)."
+    );
+    return;
+  }
+
+  if (!emailPattern.test(email)) {
+    alert("Please enter a valid email address.");
+    return;
+  }
+
+  if (!contactPattern.test(contact)) {
+    alert("Contact number must be digits only and at least 10 digits long.");
+    return;
+  }
+
+  // Check for any duplicate student id
+
+  if (editIndex === null) {
+    const duplicate = students.some((s) => s.id === id);
+    if (duplicate) {
+      alert(
+        "Student with this ID already exists. Use Edit to modify the records"
+      );
+      return;
+    }
+  } else {
+    const duplicateIndex = students.findIndex(
+      (s, idx) => s.id === id && idx !== editIndex
+    );
+    if (duplicateIndex !== -1) {
+      alert("Another student with this ID already exists.");
+      return;
+    }
+  }
+  const studentObj = { name, id, email, contact };
+
+  if (editIndex !== null) {
+    students[editIndex] = studentObj;
+    editIndex = null;
+    submitBtn.textContent = "Add Student";
+  } else {
+    students.push(studentObj);
+  }
+
+  localStorage.setItem("students", JSON.stringify(students));
+  form.reset();
+  displayStudents();
+});
+
 // Displaying the Students
 
 function displayStudents() {
