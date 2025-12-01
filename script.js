@@ -36,7 +36,7 @@ form.addEventListener("submit", function (e) {
     return;
   }
 
-  // Validation Checks
+  // Validation Checks. It checks the name, id, email, contact field as per the requirements.
 
   if (!namePattern.test(name)) {
     alert("Name must contain only letters and spaces.");
@@ -63,6 +63,7 @@ form.addEventListener("submit", function (e) {
   // Check for any duplicate student id
 
   if (editIndex === null) {
+    // If the student's id is already present, while adding student, then this alert appears
     const duplicate = students.some((s) => s.id === id);
     if (duplicate) {
       alert(
@@ -71,6 +72,7 @@ form.addEventListener("submit", function (e) {
       return;
     }
   } else {
+    // If the index of the student is present inside students array during the editing phase, the alert is provided
     const duplicateIndex = students.findIndex(
       (s, idx) => s.id === id && idx !== editIndex
     );
