@@ -59,3 +59,17 @@ function escapeHtml(text) {
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
 }
+
+// Edit function
+
+function editStudent(index) {
+  const s = students[index];
+  document.getElementById("studentName").value = s.name;
+  document.getElementById("studentId").value = s.id;
+  document.getElementById("studentEmail").value = s.email;
+  document.getElementById("studentContact").value = s.contact;
+
+  submitBtn.textContent = "Update Student";
+
+  editIndex = index;
+}
